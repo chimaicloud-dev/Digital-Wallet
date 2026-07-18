@@ -151,11 +151,11 @@ export default function BuyPlan() {
           <div className="space-y-3 text-left w-full mb-8">
             <p className="text-sm text-foreground bg-slate-50 p-3 rounded-lg border flex items-start gap-2">
               <span className="text-lg leading-none">🚫</span>
-              <span>Do not copy account details from other sources. Only use the details shown on this page.</span>
+              <span>Do not send payment to any account other than the one displayed on this page.</span>
             </p>
             <p className="text-sm text-foreground bg-slate-50 p-3 rounded-lg border flex items-start gap-2">
               <span className="text-lg leading-none">✅</span>
-              <span>Use other banks like opay, palmpay, GTBank, Access, Zenith, etc.</span>
+              <span>You can pay using any bank of your choice — Opay, Palmpay, GTBank, Access, Zenith, and more.</span>
             </p>
           </div>
           <button
