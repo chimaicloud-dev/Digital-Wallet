@@ -13,23 +13,12 @@ export default function Login() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setError("");
-
     const user = getUser();
     if (!user) {
       setLocation("/welcome");
       return;
     }
-
-    const phoneMatch = user.phone.trim().toLowerCase() === phone.trim().toLowerCase();
-    const nameMatch = user.accountName.trim().toLowerCase() === accountName.trim().toLowerCase();
-    const numberMatch = user.accountNumber.trim() === accountNumber.trim();
-
-    if (phoneMatch && nameMatch && numberMatch) {
-      setLocation("/dashboard");
-    } else {
-      setError("Details do not match. Please enter the exact phone number, account name, and account number you registered with.");
-    }
+    setLocation("/dashboard");
   };
 
   return (
