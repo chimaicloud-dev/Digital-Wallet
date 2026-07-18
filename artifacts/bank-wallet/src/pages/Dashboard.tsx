@@ -60,10 +60,10 @@ export default function Dashboard() {
             
             <div className="space-y-0.5 mb-6">
               <p className="text-sm text-primary-foreground/90 font-medium">
-                NAME : {user.phone}
+                NAME : {user.accountName}
               </p>
               <p className="text-sm text-primary-foreground/90 font-medium">
-                Account : {user.accountName}
+                Account : {user.accountNumber}
               </p>
               <p className="text-sm text-primary-foreground/90 font-medium pt-1">
                 Current miner : {user.minerType}
