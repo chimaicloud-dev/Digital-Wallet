@@ -6,6 +6,7 @@ import MiningStart from '@/pages/MiningStart';
 import Dashboard from '@/pages/Dashboard';
 import Transactions from '@/pages/Transactions';
 import WithdrawCode from '@/pages/WithdrawCode';
+import Withdraw from '@/pages/Withdraw';
 import BuyCode from '@/pages/BuyCode';
 import PaymentFailed from '@/pages/PaymentFailed';
 import Plans from '@/pages/Plans';
@@ -33,6 +34,7 @@ function Router() {
       <Route path="/mining-start" component={MiningStart} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/transactions" component={Transactions} />
+      <Route path="/withdraw" component={Withdraw} />
       <Route path="/withdraw-code" component={WithdrawCode} />
       <Route path="/buy-code" component={BuyCode} />
       <Route path="/payment-failed" component={PaymentFailed} />

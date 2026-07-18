@@ -108,7 +108,7 @@ export default function Dashboard() {
             <span className="text-muted-foreground/40">&gt;</span>
           </button>
 
-          <Link href="/withdraw-code" className="w-full bg-white text-foreground border border-border p-4 rounded-2xl flex items-center shadow-sm active:scale-[0.98] transition-transform block">
+          <Link href="/withdraw" className="w-full bg-white text-foreground border border-border p-4 rounded-2xl flex items-center shadow-sm active:scale-[0.98] transition-transform block">
             <div className="bg-primary/10 p-3 rounded-xl text-primary mr-4">
               <Send size={24} />
             </div>
