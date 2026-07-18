@@ -10,6 +10,7 @@ import BuyCode from '@/pages/BuyCode';
 import PaymentFailed from '@/pages/PaymentFailed';
 import Plans from '@/pages/Plans';
 import BuyPlan from '@/pages/BuyPlan';
+import PaymentSuccess from '@/pages/PaymentSuccess';
 import Login from '@/pages/Login';
 import { getUser } from '@/store/user';
 
@@ -42,6 +43,7 @@ function Router() {
       <Route path="/payment-failed" component={PaymentFailed} />
       <Route path="/plans" component={Plans} />
       <Route path="/buy-plan" component={BuyPlan} />
+      <Route path="/payment-success" component={PaymentSuccess} />
       <Route path="/login" component={Login} />
       <Route>
         {() => (

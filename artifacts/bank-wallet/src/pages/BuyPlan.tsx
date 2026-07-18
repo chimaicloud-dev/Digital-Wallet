@@ -37,7 +37,7 @@ export default function BuyPlan() {
   const handlePaid = () => {
     setIsVerifying(true);
     setTimeout(() => {
-      setLocation("/payment-failed");
+      setLocation(`/payment-success?plan=${encodeURIComponent(planName)}&amount=${encodeURIComponent(amount)}`);
     }, 3000);
   };
 

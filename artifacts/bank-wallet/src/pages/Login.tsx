@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { BankIcon } from "@/components/BankIcon";
-import { saveUser } from "@/store/user";
 
 export default function Login() {
   const [, setLocation] = useLocation();
@@ -13,16 +12,7 @@ export default function Login() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    saveUser({
-      phone,
-      accountName,
-      accountNumber,
-      balance: 0,
-      transactions: [],
-      minerType: 'Free Miner',
-      miningLimit: 96000,
-      hasMined: false,
-    });
+    // Never overwrite the stored account — just return to dashboard
     setLocation("/dashboard");
   };
 
