@@ -12,6 +12,7 @@ export default function Dashboard() {
   
   const [showMiningLimitModal, setShowMiningLimitModal] = useState(false);
   const [showLearnMoreModal, setShowLearnMoreModal] = useState(false);
+  const [showTelegramModal, setShowTelegramModal] = useState(false);
 
   useEffect(() => {
     const u = getUser();
@@ -19,6 +20,11 @@ export default function Dashboard() {
       setLocation("/welcome");
     } else {
       setUser(u);
+      // Show Telegram modal once per session (not on every dashboard revisit)
+      if (!sessionStorage.getItem("tg_shown")) {
+        sessionStorage.setItem("tg_shown", "1");
+        setTimeout(() => setShowTelegramModal(true), 600);
+      }
     }
   }, [setLocation]);
 
@@ -141,6 +147,39 @@ export default function Dashboard() {
           >
             OK
           </button>
+        </div>
+      </Modal>
+
+      {/* Telegram Community Modal */}
+      <Modal isOpen={showTelegramModal} onClose={() => setShowTelegramModal(false)}>
+        <div className="flex flex-col items-center text-center">
+          <div className="text-5xl mb-3">💬</div>
+          <h3 className="text-xl font-extrabold mb-3 text-foreground leading-tight">
+            Join Our Telegram Community!
+          </h3>
+          <p className="text-muted-foreground text-sm mb-2 leading-relaxed">
+            Stay updated on bonuses, mining tips, and giveaways.
+          </p>
+          <p className="text-foreground text-sm font-bold mb-6">
+            Join our Telegram channel now!
+          </p>
+          <div className="flex gap-3 w-full">
+            <a
+              href="https://t.me/+Jw6F2Hjnr6wyNDA0"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setShowTelegramModal(false)}
+              className="flex-1 bg-primary text-primary-foreground font-bold py-3.5 rounded-full text-center hover:brightness-110 active:scale-[0.98] transition-all shadow-md"
+            >
+              Join Now
+            </a>
+            <button
+              onClick={() => setShowTelegramModal(false)}
+              className="flex-1 bg-[#6b7280] text-white font-bold py-3.5 rounded-full hover:bg-[#5a6270] active:scale-[0.98] transition-all"
+            >
+              Later
+            </button>
+          </div>
         </div>
       </Modal>
 
