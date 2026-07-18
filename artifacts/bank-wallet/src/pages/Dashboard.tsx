@@ -32,12 +32,6 @@ export default function Dashboard() {
     }
   };
 
-  // Ensure dashboard always reflects latest localStorage on mount
-  useEffect(() => {
-    const u = getUser();
-    if (u) setUser(u);
-  }, []);
-
   return (
     <motion.div 
       initial={{ opacity: 0 }}
