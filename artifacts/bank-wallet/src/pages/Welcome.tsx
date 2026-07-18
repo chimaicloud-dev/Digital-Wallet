@@ -1,8 +1,20 @@
-import { Link } from "wouter";
+import { useLocation } from "wouter";
 import { BankIcon } from "@/components/BankIcon";
 import { motion } from "framer-motion";
+import { getUser } from "@/store/user";
 
 export default function Welcome() {
+  const [, setLocation] = useLocation();
+
+  const handleGetStarted = () => {
+    const user = getUser();
+    if (user) {
+      setLocation("/login");
+    } else {
+      setLocation("/register");
+    }
+  };
+
   return (
     <motion.div 
       initial={{ opacity: 0 }}
@@ -23,9 +35,12 @@ export default function Welcome() {
         </p>
 
         <div className="w-full pt-8">
-          <Link href="/register" className="w-full block text-center bg-primary text-primary-foreground font-semibold text-lg py-4 rounded-full shadow-lg hover:brightness-110 active:scale-[0.98] transition-all">
+          <button
+            onClick={handleGetStarted}
+            className="w-full block text-center bg-primary text-primary-foreground font-semibold text-lg py-4 rounded-full shadow-lg hover:brightness-110 active:scale-[0.98] transition-all"
+          >
             Get Started
-          </Link>
+          </button>
         </div>
       </div>
 

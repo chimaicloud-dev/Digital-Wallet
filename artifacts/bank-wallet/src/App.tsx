@@ -18,12 +18,7 @@ function RootRedirect() {
   const [, setLocation] = useLocation();
   
   useEffect(() => {
-    const user = getUser();
-    if (user) {
-      setLocation("/login");
-    } else {
-      setLocation("/welcome");
-    }
+    setLocation("/welcome");
   }, [setLocation]);
 
   return <div className="min-h-screen bg-[#f5f5f5]" />;
