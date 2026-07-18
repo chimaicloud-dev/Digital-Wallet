@@ -7,6 +7,7 @@ const plans = [
     name: "Basic Plan",
     icon: Leaf,
     price: "₦7,000",
+    rawAmount: "7,000",
     earn: "₦172,000",
     features: [
       "Access to standard mining speed",
@@ -25,6 +26,7 @@ const plans = [
     name: "Silver Plan",
     icon: Diamond,
     price: "₦15,000",
+    rawAmount: "15,000",
     earn: "₦380,000",
     features: [
       "Double mining speed",
@@ -43,6 +45,7 @@ const plans = [
     name: "Gold Plan",
     icon: Crown,
     price: "₦25,000",
+    rawAmount: "25,000",
     earn: "₦640,000",
     features: [
       "3x mining speed",
@@ -61,6 +64,7 @@ const plans = [
     name: "Diamond Plan",
     icon: Gem,
     price: "₦50,000",
+    rawAmount: "50,000",
     earn: "₦1,250,000",
     features: [
       "5x ultra-speed mining",
@@ -139,7 +143,7 @@ export default function Plans() {
               </ul>
 
               <button
-                onClick={() => setLocation("/buy-code")}
+                onClick={() => setLocation(`/buy-plan?plan=${encodeURIComponent(plan.name)}&amount=${encodeURIComponent(plan.rawAmount)}`)}
                 className={`w-auto px-7 py-3 rounded-full font-bold text-sm ${plan.buttonBg} shadow-md active:scale-[0.97] transition-transform`}
               >
                 {plan.buttonLabel}
