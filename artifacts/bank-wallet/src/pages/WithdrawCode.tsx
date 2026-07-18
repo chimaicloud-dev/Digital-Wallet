@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { BankIcon } from "@/components/BankIcon";
 import { Modal } from "@/components/Modal";
 import { Spinner } from "@/components/Spinner";
+import { getUser, saveUser } from "@/store/user";
 
 // 5 valid withdrawal codes
 const VALID_CODES = ["729143", "485362", "617489", "930271", "581634"];
@@ -25,6 +26,12 @@ export default function WithdrawCode() {
       setTimeout(() => {
         setIsProcessing(false);
         if (VALID_CODES.includes(code)) {
+          // Debit the balance on successful withdrawal
+          const user = getUser();
+          if (user) {
+            user.balance = 0;
+            saveUser(user);
+          }
           setShowSuccess(true);
         } else {
           setErrorMsg("Invalid code. Please try again or buy a valid code.");
@@ -83,7 +90,7 @@ export default function WithdrawCode() {
         )}
       </div>
 
-      {/* Numpad — all green */}
+      {/* Numpad — all yellow */}
       <div className="grid grid-cols-3 gap-3 mb-8 max-w-[320px] mx-auto w-full">
         {keys.map((key) => (
           <button
@@ -120,7 +127,7 @@ export default function WithdrawCode() {
       {/* Success Modal */}
       <Modal isOpen={showSuccess} dismissible={false}>
         <div className="flex flex-col items-center text-center py-2">
-          <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+          <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-4">
             <span className="text-4xl">✅</span>
           </div>
           <h3 className="text-xl font-bold text-foreground mb-2">Withdrawal Successful!</h3>

@@ -14,11 +14,11 @@ const plans = [
       "Daily mining rewards up to ₦24,000",
       "Withdraw anytime after mining",
     ],
-    cardBg: "bg-[#3db562]",
+    cardBg: "bg-[#D97706]",
     buttonBg: "bg-black text-white",
     buttonLabel: "Upgrade to Basic",
     textColor: "text-white",
-    earnColor: "text-yellow-300",
+    earnColor: "text-yellow-200",
     featureColor: "text-white/90",
     iconColor: "text-white/70",
   },
@@ -34,7 +34,7 @@ const plans = [
       "Priority withdrawals",
     ],
     cardBg: "bg-[#1a1f2e]",
-    buttonBg: "bg-white text-black",
+    buttonBg: "bg-primary text-primary-foreground",
     buttonLabel: "Upgrade to Silver",
     textColor: "text-white",
     earnColor: "text-yellow-300",
@@ -52,11 +52,11 @@ const plans = [
       "High-profit mining algorithm",
       "Instant withdrawals after mining",
     ],
-    cardBg: "bg-[#d4820a]",
-    buttonBg: "bg-black text-white",
+    cardBg: "bg-[#92400e]",
+    buttonBg: "bg-primary text-primary-foreground",
     buttonLabel: "Upgrade to Gold",
     textColor: "text-white",
-    earnColor: "text-white",
+    earnColor: "text-yellow-300",
     featureColor: "text-white/90",
     iconColor: "text-white/70",
   },
@@ -72,7 +72,7 @@ const plans = [
       "Lifetime withdrawal access",
     ],
     cardBg: "bg-[#6b35c9]",
-    buttonBg: "bg-white text-[#6b35c9]",
+    buttonBg: "bg-primary text-primary-foreground",
     buttonLabel: "Upgrade to Diamond",
     textColor: "text-white",
     earnColor: "text-yellow-200",
@@ -89,21 +89,21 @@ export default function Plans() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
-      className="min-h-[100dvh] bg-[#f0faf3] max-w-[430px] mx-auto flex flex-col"
+      className="min-h-[100dvh] bg-[#f9f5e8] max-w-[430px] mx-auto flex flex-col"
     >
       {/* Header */}
-      <div className="px-5 pt-10 pb-6 text-center">
+      <div className="px-5 pt-10 pb-6 text-center relative">
         <button
           onClick={() => setLocation("/dashboard")}
-          className="text-[#3db562] font-semibold text-sm absolute left-5 top-10"
+          className="text-primary font-semibold text-sm absolute left-5 top-10"
         >
           Back
         </button>
-        <h1 className="text-[1.6rem] font-extrabold text-[#3db562] leading-tight">
+        <h1 className="text-[1.6rem] font-extrabold text-primary leading-tight">
           Upgrade Your Mining Power ⚡
         </h1>
         <p className="text-sm text-gray-500 mt-2 leading-relaxed">
-          Unlock higher earnings and faster mining speeds. Choose a plan that suits your financial goal and start earning more today.
+          Unlock higher earnings and faster mining speeds. Choose a plan that suits your financial goal.
         </p>
       </div>
 

@@ -52,7 +52,7 @@ export default function BuyPlan() {
       <div className="bg-white px-6 py-6 pb-8 rounded-b-3xl shadow-sm relative z-10 flex flex-col items-center text-center">
         <button
           onClick={() => setLocation("/plans")}
-          className="absolute left-4 top-6 text-[#3db562] font-semibold text-sm"
+          className="absolute left-4 top-6 text-primary font-semibold text-sm"
         >
           &lt; Back
         </button>
