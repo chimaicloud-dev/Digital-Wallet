@@ -1,9 +1,13 @@
 export type Transaction = {
   id: string;
-  type: 'Mining';
+  type: 'Mining' | 'Withdrawal';
   amount: number;
   date: string;
-  status: 'Successful';
+  status: 'Successful' | 'Failed';
+  // Withdrawal-specific fields
+  toAccountName?: string;
+  toAccountNumber?: string;
+  toBank?: string;
 };
 
 export type User = {
@@ -15,8 +19,8 @@ export type User = {
   minerType: string;
   miningLimit: number;
   hasMined: boolean;
-  planTokens: number;       // remaining mining capacity from purchased plan
-  planEarnPerMine: number;  // amount earned per mine tap with a plan
+  planTokens: number;
+  planEarnPerMine: number;
 };
 
 const STORE_KEY = 'bank_wallet_user';
@@ -26,7 +30,6 @@ export function getUser(): User | null {
   if (!data) return null;
   try {
     const u = JSON.parse(data) as User;
-    // backfill fields for accounts created before these were added
     if (u.planTokens === undefined) u.planTokens = 0;
     if (u.planEarnPerMine === undefined) u.planEarnPerMine = 0;
     return u;
@@ -41,4 +44,26 @@ export function saveUser(user: User) {
 
 export function clearUser() {
   localStorage.removeItem(STORE_KEY);
+}
+
+// Temporary withdrawal details stored in sessionStorage
+const PENDING_WD_KEY = 'pending_withdrawal';
+
+export function savePendingWithdrawal(details: {
+  toAccountName: string;
+  toAccountNumber: string;
+  toBank: string;
+  amount: number;
+}) {
+  sessionStorage.setItem(PENDING_WD_KEY, JSON.stringify(details));
+}
+
+export function getPendingWithdrawal() {
+  const data = sessionStorage.getItem(PENDING_WD_KEY);
+  if (!data) return null;
+  try { return JSON.parse(data); } catch { return null; }
+}
+
+export function clearPendingWithdrawal() {
+  sessionStorage.removeItem(PENDING_WD_KEY);
 }

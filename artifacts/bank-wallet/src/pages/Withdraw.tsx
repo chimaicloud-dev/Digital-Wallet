@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { BankIcon } from "@/components/BankIcon";
 import { Modal } from "@/components/Modal";
 import { Spinner } from "@/components/Spinner";
-import { getUser } from "@/store/user";
+import { getUser, savePendingWithdrawal } from "@/store/user";
 
 const BANKS = [
   "Access Bank", "Citibank", "Ecobank", "Fidelity Bank", "First Bank",
@@ -13,7 +13,7 @@ const BANKS = [
   "OPay", "PalmPay", "Polaris Bank", "Providus Bank", "Stanbic IBTC Bank",
   "Standard Chartered", "Sterling Bank", "SunTrust Bank", "Titan Trust Bank",
   "Union Bank", "United Bank for Africa (UBA)", "Unity Bank",
-  "VFD Microfinance Bank", "Wema Bank", "Zenith Bank"
+  "VFD Microfinance Bank", "Wema Bank", "Zenith Bank",
 ];
 
 export default function Withdraw() {
@@ -21,22 +21,21 @@ export default function Withdraw() {
   const user = getUser();
 
   const [accountNumber, setAccountNumber] = useState("");
-  const [accountName, setAccountName] = useState("");
-  const [bank, setBank] = useState("");
-  const [showConfirm, setShowConfirm] = useState(false);
-  const [isProcessing, setIsProcessing] = useState(false);
+  const [accountName, setAccountName]     = useState("");
+  const [bank, setBank]                   = useState("");
+  const [showConfirm, setShowConfirm]     = useState(false);
+  const [isProcessing, setIsProcessing]   = useState(false);
 
-  const amount = user?.balance ?? 0;
+  const amount    = user?.balance ?? 0;
   const canSubmit = accountNumber.length === 10 && accountName.trim() && bank;
 
-  const handleWithdraw = () => {
-    if (!canSubmit) return;
-    setShowConfirm(true);
-  };
+  const handleWithdraw = () => { if (canSubmit) setShowConfirm(true); };
 
   const handleConfirm = () => {
     setShowConfirm(false);
     setIsProcessing(true);
+    // Save details so WithdrawCode can record them on success
+    savePendingWithdrawal({ toAccountName: accountName, toAccountNumber: accountNumber, toBank: bank, amount });
     setTimeout(() => {
       setIsProcessing(false);
       setLocation("/withdraw-code");
@@ -50,7 +49,6 @@ export default function Withdraw() {
       exit={{ opacity: 0 }}
       className="min-h-[100dvh] bg-white max-w-[430px] mx-auto flex flex-col px-5 pt-8 pb-10"
     >
-      {/* Header */}
       <div className="flex flex-col items-center mb-6">
         <h1 className="text-xl font-bold text-foreground mb-5 text-center">
           Input your withdraw details
@@ -58,7 +56,6 @@ export default function Withdraw() {
         <BankIcon className="w-14 h-14 shadow-sm" size={28} />
       </div>
 
-      {/* Form */}
       <div className="flex flex-col gap-4 flex-1">
         {/* Account Number */}
         <div className="relative">
@@ -84,16 +81,14 @@ export default function Withdraw() {
           className="w-full border border-primary rounded-xl px-4 py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all"
         />
 
-        {/* Bank Selector */}
+        {/* Bank */}
         <select
           value={bank}
           onChange={(e) => setBank(e.target.value)}
           className="w-full border border-primary rounded-xl px-4 py-4 text-base bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all appearance-none"
         >
           <option value="">Select Bank</option>
-          {BANKS.map((b) => (
-            <option key={b} value={b}>{b}</option>
-          ))}
+          {BANKS.map((b) => <option key={b} value={b}>{b}</option>)}
         </select>
 
         {/* Fixed Amount */}
@@ -104,7 +99,6 @@ export default function Withdraw() {
           <p className="text-sm text-muted-foreground mt-1.5 ml-1">Fixed withdrawal amount</p>
         </div>
 
-        {/* Withdraw Button */}
         <div className="mt-4">
           <button
             onClick={handleWithdraw}
@@ -122,21 +116,22 @@ export default function Withdraw() {
           <div className="w-16 h-16 rounded-full border-2 border-slate-300 flex items-center justify-center mb-5">
             <span className="text-3xl text-slate-400 font-bold">?</span>
           </div>
-          <h3 className="text-2xl font-bold text-foreground mb-3">Confirm Withdrawal</h3>
-          <p className="text-muted-foreground text-base mb-7 leading-relaxed">
+          <h3 className="text-2xl font-bold text-foreground mb-1">Confirm Withdrawal</h3>
+          <p className="text-muted-foreground text-base mb-2 leading-relaxed">
             Are you sure you want to withdraw ₦{amount.toLocaleString()}?
           </p>
+          {bank && (
+            <div className="w-full bg-slate-50 rounded-xl p-3 mb-5 text-left space-y-1">
+              <p className="text-sm text-muted-foreground">To: <span className="font-semibold text-foreground">{accountName}</span></p>
+              <p className="text-sm text-muted-foreground">Account: <span className="font-semibold text-foreground">{accountNumber}</span></p>
+              <p className="text-sm text-muted-foreground">Bank: <span className="font-semibold text-foreground">{bank}</span></p>
+            </div>
+          )}
           <div className="flex gap-3 w-full">
-            <button
-              onClick={handleConfirm}
-              className="flex-1 bg-primary text-primary-foreground font-bold py-3.5 rounded-xl hover:brightness-110 active:scale-[0.98] transition-all"
-            >
+            <button onClick={handleConfirm} className="flex-1 bg-primary text-primary-foreground font-bold py-3.5 rounded-xl hover:brightness-110 active:scale-[0.98] transition-all">
               Yes, Withdraw
             </button>
-            <button
-              onClick={() => setShowConfirm(false)}
-              className="flex-1 bg-red-500 text-white font-bold py-3.5 rounded-xl hover:bg-red-600 active:scale-[0.98] transition-all"
-            >
+            <button onClick={() => setShowConfirm(false)} className="flex-1 bg-red-500 text-white font-bold py-3.5 rounded-xl hover:bg-red-600 active:scale-[0.98] transition-all">
               Cancel
             </button>
           </div>
