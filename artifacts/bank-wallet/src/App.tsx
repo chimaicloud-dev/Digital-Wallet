@@ -9,6 +9,7 @@ import WithdrawCode from '@/pages/WithdrawCode';
 import BuyCode from '@/pages/BuyCode';
 import PaymentFailed from '@/pages/PaymentFailed';
 import Plans from '@/pages/Plans';
+import Login from '@/pages/Login';
 import { getUser } from '@/store/user';
 
 function RootRedirect() {
@@ -17,7 +18,7 @@ function RootRedirect() {
   useEffect(() => {
     const user = getUser();
     if (user) {
-      setLocation("/dashboard");
+      setLocation("/login");
     } else {
       setLocation("/welcome");
     }
@@ -39,6 +40,7 @@ function Router() {
       <Route path="/buy-code" component={BuyCode} />
       <Route path="/payment-failed" component={PaymentFailed} />
       <Route path="/plans" component={Plans} />
+      <Route path="/login" component={Login} />
       <Route>
         {() => (
           <div className="min-h-screen flex items-center justify-center">

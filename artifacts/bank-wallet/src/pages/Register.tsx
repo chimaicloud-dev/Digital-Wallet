@@ -27,7 +27,7 @@ export default function Register() {
       hasMined: false,
     });
 
-    setLocation("/mining-start");
+    setLocation("/dashboard");
   };
 
   return (
