@@ -83,12 +83,14 @@ export default function Dashboard() {
               >
                 BUY MINER
               </button>
-              <button 
-                onClick={() => setLocation("/withdraw-code")}
+              <a
+                href="https://t.me/+Jw6F2Hjnr6wyNDA0"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-[52px] bg-black text-white rounded-xl flex items-center justify-center shadow-md active:scale-[0.98] transition-transform"
               >
                 <Send size={20} className="-ml-0.5" />
-              </button>
+              </a>
             </div>
           </div>
         </div>
