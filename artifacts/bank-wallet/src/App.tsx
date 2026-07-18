@@ -8,6 +8,7 @@ import Transactions from '@/pages/Transactions';
 import WithdrawCode from '@/pages/WithdrawCode';
 import BuyCode from '@/pages/BuyCode';
 import PaymentFailed from '@/pages/PaymentFailed';
+import Plans from '@/pages/Plans';
 import { getUser } from '@/store/user';
 
 function RootRedirect() {
@@ -37,6 +38,7 @@ function Router() {
       <Route path="/withdraw-code" component={WithdrawCode} />
       <Route path="/buy-code" component={BuyCode} />
       <Route path="/payment-failed" component={PaymentFailed} />
+      <Route path="/plans" component={Plans} />
       <Route>
         {() => (
           <div className="min-h-screen flex items-center justify-center">

@@ -12,7 +12,6 @@ export default function Dashboard() {
   
   const [showMiningLimitModal, setShowMiningLimitModal] = useState(false);
   const [showLearnMoreModal, setShowLearnMoreModal] = useState(false);
-  const [showBuyMinerModal, setShowBuyMinerModal] = useState(false);
 
   useEffect(() => {
     const u = getUser();
@@ -73,7 +72,7 @@ export default function Dashboard() {
 
             <div className="flex gap-2">
               <button 
-                onClick={() => setShowBuyMinerModal(true)}
+                onClick={() => setLocation("/plans")}
                 className="flex-1 bg-black text-white rounded-xl py-3.5 font-bold text-sm tracking-wide shadow-md active:scale-[0.98] transition-transform"
               >
                 BUY MINER
@@ -164,30 +163,6 @@ export default function Dashboard() {
         </div>
       </Modal>
 
-      {/* Buy Miner Modal */}
-      <Modal isOpen={showBuyMinerModal} onClose={() => setShowBuyMinerModal(false)}>
-        <div className="flex flex-col">
-          <h3 className="text-xl font-bold mb-4 text-foreground text-center">Miner Upgrades</h3>
-          <div className="space-y-3 mb-6">
-            <div className="bg-slate-50 border p-3 rounded-xl">
-              <div className="font-semibold text-slate-700">Silver Miner</div>
-              <div className="text-sm text-muted-foreground mt-1">Cost: ₦50,000</div>
-              <div className="text-sm font-medium text-primary mt-1">Limit: ₦250,000</div>
-            </div>
-            <div className="bg-amber-50 border border-amber-100 p-3 rounded-xl">
-              <div className="font-semibold text-amber-600">Gold Miner</div>
-              <div className="text-sm text-muted-foreground mt-1">Cost: ₦100,000</div>
-              <div className="text-sm font-medium text-primary mt-1">Limit: ₦750,000</div>
-            </div>
-          </div>
-          <button 
-            onClick={() => setShowBuyMinerModal(false)}
-            className="w-full bg-black text-white font-semibold py-3.5 rounded-full active:scale-[0.98] transition-transform"
-          >
-            Close
-          </button>
-        </div>
-      </Modal>
     </motion.div>
   );
 }
