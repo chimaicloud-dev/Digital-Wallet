@@ -23,7 +23,7 @@ export default function Register() {
       balance: 0,
       transactions: [],
       minerType: 'Free Miner',
-      miningLimit: 96000,
+      miningLimit: 63000,
       hasMined: false,
       planTokens: 0,
       planEarnPerMine: 0,

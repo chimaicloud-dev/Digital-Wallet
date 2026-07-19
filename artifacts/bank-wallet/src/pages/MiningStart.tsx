@@ -25,7 +25,7 @@ export default function MiningStart() {
             status: 'Successful',
           });
         } else {
-          // Free miner: one-time ₦96,000
+          // Free miner: one-time ₦63,000
           user.balance = user.miningLimit;
           user.hasMined = true;
           user.transactions.push({
