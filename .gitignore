@@ -1,6 +1,4 @@
-# See https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
-
-# compiled output
+# Compiled output
 dist
 tmp
 out-tsc
@@ -8,7 +6,7 @@ out-tsc
 .expo
 .expo-shared
 
-# dependencies
+# Dependencies
 node_modules
 
 # IDEs and editors
@@ -20,14 +18,14 @@ node_modules
 .settings/
 *.sublime-workspace
 
-# IDE - VSCode
+# VSCode (keep shared settings, ignore personal)
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
 
-# misc
+# Misc
 /.sass-cache
 /connect.lock
 /coverage
@@ -37,13 +35,16 @@ yarn-error.log
 testem.log
 /typings
 
-# System Files
+# OS
 .DS_Store
 Thumbs.db
 
-.cursor/rules/nx-rules.mdc
-.github/instructions/nx.instructions.md
-
-# Replit
+# Replit (not needed outside Replit)
 .cache/
 .local/
+.replit
+.replitignore
+replit.md
+
+# Vercel
+.vercel
