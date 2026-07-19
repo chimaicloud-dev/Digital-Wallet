@@ -1,4 +1,5 @@
 {
+  "framework": "vite",
   "buildCommand": "pnpm --filter @workspace/bank-wallet run build",
   "outputDirectory": "artifacts/bank-wallet/dist/public",
   "installCommand": "pnpm install",
