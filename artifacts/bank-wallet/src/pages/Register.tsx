@@ -25,6 +25,8 @@ export default function Register() {
       minerType: 'Free Miner',
       miningLimit: 96000,
       hasMined: false,
+      planTokens: 0,
+      planEarnPerMine: 0,
     });
 
     setLocation("/dashboard");
