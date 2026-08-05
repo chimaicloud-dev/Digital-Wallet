@@ -14,7 +14,7 @@ export default function BuyCode() {
   const [copied, setCopied] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const accountNumber = "9068778535";
+  const accountNumber = "9122408306";
 
   const handleCopy = () => {
     navigator.clipboard.writeText(accountNumber);
@@ -85,7 +85,7 @@ export default function BuyCode() {
               </div>
               <div className="col-span-2 pt-1">
                 <div className="text-xs text-muted-foreground font-medium uppercase tracking-wider mb-1">Account Name</div>
-                <div className="font-semibold text-foreground">AGBAI SUNDAY EKE</div>
+                <div className="font-semibold text-foreground">CHIBUIKE SAMUEL JOSEPH</div>
               </div>
             </div>
           </div>
